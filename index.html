@@ -24,6 +24,7 @@
   <!-- SCROLL PROGRESS -->
   <div id="scrollProgress" class="scroll-progress-bar"></div>
 
+
   <!-- PAGE LOADER -->
   <div id="pageLoader" class="page-loader">
     <div class="loader-inner">
@@ -52,7 +53,17 @@
   <!-- NAVIGATION -->
   <nav id="navbar" class="navbar">
     <div class="nav-logo">
-      <span class="nav-logo-symbol">&#x2736;</span>
+      <span class="nav-logo-symbol">
+        <svg class="nav-tower-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36" aria-label="Tour Ingouche"
+          role="img">
+          <path fill="currentColor" fill-rule="evenodd" d="
+            M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z
+            M4,15 H7 V21 H4 Z
+            M13,15 H16 V21 H13 Z
+            M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z
+          " />
+        </svg>
+      </span>
       <span class="nav-logo-text">Ghalghai</span>
     </div>
     <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
@@ -120,27 +131,6 @@
     </div>
   </section>
 
-  <!-- MARQUEE TRANSITION -->
-  <div class="marquee-strip">
-    <div class="marquee-track">
-      <span>Ghalghai</span><span aria-hidden="true">&#x2736;</span>
-      <span>Caucase</span><span aria-hidden="true">&#x2736;</span>
-      <span>Mémoire</span><span aria-hidden="true">&#x2736;</span>
-      <span>Résilience</span><span aria-hidden="true">&#x2736;</span>
-      <span>Architecture</span><span aria-hidden="true">&#x2736;</span>
-      <span>Honneur</span><span aria-hidden="true">&#x2736;</span>
-      <span>Teip</span><span aria-hidden="true">&#x2736;</span>
-      <span>Ezdel</span><span aria-hidden="true">&#x2736;</span>
-      <span>Ghalghai</span><span aria-hidden="true">&#x2736;</span>
-      <span>Caucase</span><span aria-hidden="true">&#x2736;</span>
-      <span>Mémoire</span><span aria-hidden="true">&#x2736;</span>
-      <span>Résilience</span><span aria-hidden="true">&#x2736;</span>
-      <span>Architecture</span><span aria-hidden="true">&#x2736;</span>
-      <span>Honneur</span><span aria-hidden="true">&#x2736;</span>
-      <span>Teip</span><span aria-hidden="true">&#x2736;</span>
-      <span>Ezdel</span><span aria-hidden="true">&#x2736;</span>
-    </div>
-  </div>
 
   <!-- ════════════════════════════════════ ORIGINES ══ -->
   <section id="origins" class="content-section section-dark" data-chapter-name="Origines" data-chapter-idx="0">
@@ -154,7 +144,8 @@
       </div>
 
       <div class="intro-block" data-animate="fade-up" data-delay="100">
-        <p class="lead-text">Le peuple ingouche se désignant lui-même par l'endonyme <em>Ghalghai</em>, constitue l'une
+        <p class="lead-text drop-cap">Le peuple ingouche se désignant lui-même par l'endonyme <em>Ghalghai</em>,
+          constitue l'une
           des nations autochtones les plus anciennes du Caucase central. Le terme dérive de « ghal » (tour ou
           forteresse) et « ghai » (habitants) — littéralement les <strong>habitants des tours</strong>.</p>
       </div>
@@ -169,6 +160,12 @@
             <h3>Migration du Croissant Fertile</h3>
             <p>Des populations proto-ingouches migrent depuis le Croissant Fertile vers les hautes terres caucasiennes,
               apportant l'élevage et l'agriculture irriguée — s'adaptant aux conditions des montagnes.</p>
+            <div class="card-extra">
+              <p>Ces migrations néolithiques dessinent les premières empreintes d'une civilisation montagnarde unique.
+                Les traces archéologiques attestent d'une sédentarisation progressive dans les gorges du Grand Caucase,
+                favorisant le développement d'une culture matérielle distincte dès le 7e millénaire av. J.-C.</p>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Lire plus <span class="expand-arrow">↓</span></button>
           </div>
         </div>
         <div class="timeline-item">
@@ -180,6 +177,12 @@
             <h3>Culture Déné-Caucasienne</h3>
             <p>Émergence de la culture déné-caucasienne. Apparition de la roue (vers 3 000 av. J.-C.) et domestication
               du cheval. Des parallèles linguistiques suggèrent un lien avec les Hourrites de Mésopotamie.</p>
+            <div class="card-extra">
+              <p>La famille linguistique nakh-daghestanienne, dont l'ingouche fait partie, constitue l'un des groupes
+                les plus anciens du Caucase. Certains linguistes tracent des connexions lointaines avec le sumérien et
+                le hourrite, suggérant une origine commune dans le « nœud caucasien » il y a plus de 8 000 ans.</p>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Lire plus <span class="expand-arrow">↓</span></button>
           </div>
         </div>
         <div class="timeline-item">
@@ -191,6 +194,13 @@
             <h3>Culture de Koban</h3>
             <p>Apogée de la culture de Koban — maîtrise exceptionnelle de la métallurgie du cuivre, de l'or, de l'argent
               et du fer. Des dagues, armures et vaisselles finement décorées témoignent d'un savoir-faire unique.</p>
+            <div class="card-extra">
+              <p>Les objets de la culture de Koban, retrouvés depuis la Pologne jusqu'en Perse, révèlent un réseau
+                commercial étendu. Les bronziers ingouches maîtrisaient l'alliage à des teneurs en étain précises
+                (8–12%) pour optimiser dureté et malléabilité — un savoir égal à celui des meilleurs ateliers du monde
+                antique.</p>
+            </div>
+            <button class="expand-btn" aria-expanded="false">Lire plus <span class="expand-arrow">↓</span></button>
             <div class="card-tag">Nazran · Muzhichi · Yi-E-Borz</div>
           </div>
         </div>
@@ -199,7 +209,8 @@
       <div class="quote-block" data-animate="fade-up" data-delay="300">
         <blockquote>
           <p>« Les ancêtres des Ingouches de cette période sont mentionnés dans les sources géorgiennes sous le nom de
-            <em>Dzurdzuks</em> — des guerriers des hautes vallées, insoumis et indomptés. »</p>
+            <em>Dzurdzuks</em> — des guerriers des hautes vallées, insoumis et indomptés. »
+          </p>
         </blockquote>
       </div>
     </div>
@@ -232,15 +243,15 @@
         </div>
         <div class="col-stats">
           <div class="stat-card">
-            <span class="stat-number">30<span class="stat-unit">m</span></span>
+            <span class="stat-number" data-count="30" data-suffix="m">30<span class="stat-unit">m</span></span>
             <span class="stat-label">Hauteur des tours de combat</span>
           </div>
           <div class="stat-card">
-            <span class="stat-number">6</span>
+            <span class="stat-number" data-count="6">6</span>
             <span class="stat-label">Niveaux construits à la main</span>
           </div>
           <div class="stat-card">
-            <span class="stat-number">+1000</span>
+            <span class="stat-number" data-count="1000" data-prefix="+">+1000</span>
             <span class="stat-label">Tours classées au patrimoine</span>
           </div>
         </div>
@@ -314,19 +325,25 @@
         </div>
         <div class="pillar-card pillar-featured">
           <div class="pillar-number">02</div>
-          <h3>Le Teip — Clan</h3>
+          <h3>Le <span
+              data-tooltip="Clan ingouche : groupe de familles partageant un ancêtre commun, identifié à une tour et un territoire montagnard.">Teip</span>
+            — Clan</h3>
           <p>Groupe de familles descendant d'un ancêtre commun, identifié à une tour et un territoire. Le Teip est l'âme
             de l'identité ingouche.</p>
         </div>
         <div class="pillar-card">
           <div class="pillar-number">03</div>
-          <h3>La Shahra</h3>
+          <h3>La <span
+              data-tooltip="Union territoriale de plusieurs Teip partageant une même gorge de montagne — entité de défense et d'entraide.">Shahra</span>
+          </h3>
           <p>Union de plusieurs clans habitant une même gorge — Dzherakh, Khamkhin, Tsorin. Société territoriale
             d'entraide et de défense.</p>
         </div>
         <div class="pillar-card">
           <div class="pillar-number">04</div>
-          <h3>Le Mekhk — Nation</h3>
+          <h3>Le <span
+              data-tooltip="&quot;Pays&quot; en ingouche — l'union de toutes les Shahra formant la nation ingouche, gouvernée par le Mekhk-Khel.">Mekhk</span>
+            — Nation</h3>
           <p>L'union de toutes les sociétés — un micro-polis démocratique sans monarque ni aristocratie héréditaire. Un
             modèle unique d'auto-gouvernance.</p>
         </div>
@@ -338,7 +355,9 @@
         </div>
         <div class="pillar-card">
           <div class="pillar-number">06</div>
-          <h3>L'Ezdel — La Pesée</h3>
+          <h3>L'<span
+              data-tooltip="Code d'honneur ingouche non écrit : &quot;pesée&quot; constante de ses propres actions au regard de la morale collective et ancestrale.">Ezdel</span>
+            — La Pesée</h3>
           <p>Code de conduite non écrit. « Ezdel » signifie <em>pesée</em> — une mesure constante de ses propres actions
             au regard de la morale collective.</p>
         </div>
@@ -384,57 +403,146 @@
     <div class="section-overlay mystical-overlay"></div>
     <div class="particles-container" id="particlesContainer"></div>
     <div class="container">
+
       <div class="section-header" data-animate="fade-up">
         <span class="section-tag">Chapitre IV</span>
         <h2 class="section-title">L'Âme du Caucase</h2>
-        <p class="section-subtitle">Du Polythéisme à l'Islam</p>
+        <p class="section-subtitle">L'Islam — Foi, Résistance &amp; Identité Vainakh</p>
       </div>
 
-      <div class="spirit-layout" data-animate="fade-up" data-delay="100">
-        <div class="spirit-left">
-          <div class="deity-card">
-            <div class="deity-symbol">&#x2600;</div>
-            <h3>Dela</h3>
-            <p>Le dieu créateur suprême — principe de toute existence, lumière persistante au-dessus des montagnes.</p>
-          </div>
-          <div class="deity-card">
-            <div class="deity-symbol">&#x26A1;</div>
-            <h3>Sela</h3>
-            <p>Dieu du tonnerre et des éclairs — maître des tempêtes sur les cols caucasiens, gardien des hauteurs.</p>
-          </div>
-          <div class="deity-card">
-            <div class="deity-symbol">&#x273F;</div>
-            <h3>Tusholi</h3>
-            <p>Déesse de la fertilité — vénérée par les femmes, liée aux cycles de la nature et du renouveau printanier.
-            </p>
-          </div>
-        </div>
-        <div class="spirit-center">
-          <div class="spirit-circle">
-            <div class="spirit-ring spirit-ring-1"></div>
-            <div class="spirit-ring spirit-ring-2"></div>
-            <div class="spirit-ring spirit-ring-3"></div>
-            <div class="spirit-inner">
-              <span class="spirit-glyph">&#x2736;</span>
-              <span class="spirit-label">Syncrétisme</span>
-              <span class="spirit-label-sub">Sacré</span>
-            </div>
-          </div>
-        </div>
-        <div class="spirit-right">
-          <div class="transition-block">
-            <h3>La Christianisation</h3>
-            <p>Dès le Xe siècle via la Géorgie et Byzance, laissant des vestiges tels l'église de <em>Thaba-Yerdy</em> —
-              coexistant avec le paganisme sans le remplacer.</p>
-          </div>
-          <div class="transition-block transition-featured">
-            <h3>L'Islam comme Acte de Résistance</h3>
-            <p>À la fin du XIXe siècle, en réaction aux tentatives de christianisation forcée par l'Empire russe, les
-              Ingouches adoptent l'islam — <strong>non comme soumission, mais comme un bouclier identitaire, un acte de
-                résistance collective</strong> face à l'assimilation impériale.</p>
-          </div>
+      <!-- Animated zikr rings with shahada -->
+      <div class="zikr-universe" data-animate="fade-up" data-delay="100">
+        <div class="zikr-orbit zikr-orbit-1"></div>
+        <div class="zikr-orbit zikr-orbit-2"></div>
+        <div class="zikr-orbit zikr-orbit-3"></div>
+        <div class="zikr-core">
+          <span class="zikr-arabic">لا إله إلا الله</span>
+          <span class="zikr-label">Shahada</span>
         </div>
       </div>
+
+      <!-- Lead paragraph -->
+      <div class="intro-block" data-animate="fade-up" data-delay="120">
+        <p class="lead-text">Le peuple ingouche embrasse l'<strong>islam sunnite</strong> (médhèb Chaïi'ite) comme
+          pilier central de son identité. Née de la résistance à la colonisation impériale russe, cette foi est
+          indissociable de la mémoire vainakh et du code sacré de l'<em
+            data-tooltip="Code d'honneur ingouche — mesure constante de ses propres actions au regard de la morale collective.">Ezdel</em>.
+        </p>
+      </div>
+
+      <!-- 3 faith pillars -->
+      <div class="faith-pillars" data-animate="fade-up" data-delay="150">
+
+        <div class="faith-pillar">
+          <div class="faith-icon-wrap">
+            <svg class="faith-svg-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round">
+              <path d="M20,6 A12,12 0 1,0 32,18 A8,8 0 1,1 20,6 Z" />
+              <path d="M20,6 V2M26,8 L29,5M30,14 L34,12" />
+            </svg>
+          </div>
+          <h3>La Foi comme Résistance</h3>
+          <p>Face aux tentatives de christianisation forcée de l'Empire russe, les Ingouches adoptent collectivement
+            l'islam au XIXe siècle. <strong>Non comme soumission, mais comme bouclier identitaire</strong> — la religion
+            devient l'acte politique le plus fort d'un peuple qui refuse l'assimilation.</p>
+        </div>
+
+        <div class="faith-pillar faith-pillar-center">
+          <div class="faith-icon-wrap">
+            <svg class="faith-svg-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round">
+              <circle cx="20" cy="20" r="16" />
+              <circle cx="20" cy="20" r="9" />
+              <circle cx="20" cy="20" r="3" />
+              <line x1="20" y1="4" x2="20" y2="1" />
+              <line x1="20" y1="36" x2="20" y2="39" />
+              <line x1="4" y1="20" x2="1" y2="20" />
+              <line x1="36" y1="20" x2="39" y2="20" />
+            </svg>
+          </div>
+          <h3>La <em
+              data-tooltip="Confrérie soufie — voie spirituelle de rapprochement de Dieu par la dévotion, sous la guidance d'un Cheikh.">Tariqa</em>
+            Qâdiriyya</h3>
+          <p>Introduite par le Sheikh <strong>Kunta-Haji Kishiev</strong> (XIXe s.), la Qâdiriyya façonne en profondeur
+            la spiritualité ingouche. Cette voie soufie enseigne la purification de l'âme (<em>tazkiyya</em>), l'amour
+            de l'Unique, et la paix intérieure face à l'oppresseur.</p>
+        </div>
+
+        <div class="faith-pillar">
+          <div class="faith-icon-wrap">
+            <svg class="faith-svg-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3"
+              stroke-linecap="round">
+              <circle cx="20" cy="20" r="15" stroke-dasharray="3 4" />
+              <circle cx="20" cy="20" r="9" stroke-dasharray="3 4"
+                style="animation:zikr-spin 8s linear infinite reverse" />
+              <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none" />
+            </svg>
+          </div>
+          <h3>Le <em
+              data-tooltip="Remémoration de Dieu — pratique soufie de répétition de formules sacrées en cercle collectif, rythmique et méditatif.">Zikr</em>
+            — La Remémoration</h3>
+          <p>Au cœur de la pratique soufie ingouche, le Zikr réunit la communauté en cercle. Chant collectif,
+            respiration rythmée, remémoration du nom de Dieu — une tradition vivante transmise de génération en
+            génération dans les gorges du Grand Caucase.</p>
+        </div>
+
+      </div>
+
+      <!-- Horizontal milestones timeline -->
+      <div class="faith-moments" data-animate="fade-up" data-delay="220">
+        <h3 class="faith-moments-title">Les Jalons de la Foi</h3>
+        <div class="moments-track">
+
+          <div class="moment-item">
+            <div class="moment-year">XVIIIe s.</div>
+            <div class="moment-dot"></div>
+            <div class="moment-content">
+              <h4>Premières Influences</h4>
+              <p>L'islam arrive progressivement depuis le Daguestan, gagnant d'abord les plaines puis les hautes vallées
+                ingouches.</p>
+            </div>
+          </div>
+
+          <div class="moment-item">
+            <div class="moment-year">1816–1864</div>
+            <div class="moment-dot"></div>
+            <div class="moment-content">
+              <h4>La Guerre du Caucase</h4>
+              <p>L'islam cristallise la résistance collective — la foi unit les clans au-delà des Teip face à l'Empire
+                russe.</p>
+            </div>
+          </div>
+
+          <div class="moment-item">
+            <div class="moment-year">1850s</div>
+            <div class="moment-dot"></div>
+            <div class="moment-content">
+              <h4>Kunta-Haji</h4>
+              <p>Le Sheikh propage la <strong>Qâdiriyya</strong> — la voie soufie devient l'âme spirituelle du peuple
+                ingouche.</p>
+            </div>
+          </div>
+
+          <div class="moment-item">
+            <div class="moment-year">Aujourd'hui</div>
+            <div class="moment-dot"></div>
+            <div class="moment-content">
+              <h4>Une Foi Vivante</h4>
+              <p><span data-count="98" class="faith-stat-num">98</span>% de la population pratique l'islam sunnite. La
+                foi reste l'âme indestructible du peuple des tours.</p>
+            </div>
+          </div>
+
+        </div>
+      </div>
+
+      <div class="quote-block" data-animate="fade-up" data-delay="300">
+        <blockquote>
+          <p>« Pour le peuple ingouche, la foi n'est pas un héritage passif — c'est un <em>acte de résistance</em>
+            renouvelé à chaque génération, une lumière portée dans les pierres des tours ancestrales. »</p>
+        </blockquote>
+      </div>
+
     </div>
   </section>
 
@@ -629,33 +737,21 @@
     </div>
   </section>
 
-  <!-- SECOND MARQUEE -->
-  <div class="marquee-strip marquee-reverse">
-    <div class="marquee-track">
-      <span>Ingouchie</span><span aria-hidden="true">&#x2736;</span>
-      <span>Magas</span><span aria-hidden="true">&#x2736;</span>
-      <span>Nazran</span><span aria-hidden="true">&#x2736;</span>
-      <span>Vovnushki</span><span aria-hidden="true">&#x2736;</span>
-      <span>Egikal</span><span aria-hidden="true">&#x2736;</span>
-      <span>Targim</span><span aria-hidden="true">&#x2736;</span>
-      <span>Khamkhi</span><span aria-hidden="true">&#x2736;</span>
-      <span>Prigorodny</span><span aria-hidden="true">&#x2736;</span>
-      <span>Ingouchie</span><span aria-hidden="true">&#x2736;</span>
-      <span>Magas</span><span aria-hidden="true">&#x2736;</span>
-      <span>Nazran</span><span aria-hidden="true">&#x2736;</span>
-      <span>Vovnushki</span><span aria-hidden="true">&#x2736;</span>
-      <span>Egikal</span><span aria-hidden="true">&#x2736;</span>
-      <span>Targim</span><span aria-hidden="true">&#x2736;</span>
-      <span>Khamkhi</span><span aria-hidden="true">&#x2736;</span>
-      <span>Prigorodny</span><span aria-hidden="true">&#x2736;</span>
-    </div>
-  </div>
 
   <!-- FOOTER -->
   <footer class="site-footer">
     <div class="footer-inner">
       <div class="footer-logo">
-        <span class="footer-symbol">&#x2736;</span>
+        <span class="footer-symbol">
+          <svg class="footer-tower-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36" aria-hidden="true">
+            <path fill="currentColor" fill-rule="evenodd" d="
+              M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z
+              M4,15 H7 V21 H4 Z
+              M13,15 H16 V21 H13 Z
+              M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z
+            " />
+          </svg>
+        </span>
         <span class="footer-name">Ghalghai</span>
         <span class="footer-tagline">ГIалгIай · Les Habitants des Tours</span>
       </div>

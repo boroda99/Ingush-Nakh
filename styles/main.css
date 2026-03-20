@@ -127,7 +127,6 @@ body {
 .nav-logo-symbol {
   color: var(--c-gold);
   font-size: 1.2rem;
-  animation: spin-slow 20s linear infinite;
 }
 
 .nav-logo-text {
@@ -1514,3 +1513,166 @@ body {
   z-index: calc(var(--z-nav) - 2);
 }
 .nav-overlay.is-active { display: block; }
+
+/* ── SKIP LINK ──────────────────────────────────────────── */
+.skip-link {
+  position: fixed;
+  top: -100%;
+  left: 1rem;
+  z-index: 99999;
+  background: var(--c-gold);
+  color: var(--c-bg-dark);
+  font-family: var(--font-ui);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  text-decoration: none;
+  padding: 0.6rem 1.4rem;
+  border-radius: 2px;
+  transition: top 0.2s ease;
+}
+.skip-link:focus { top: 1rem; }
+
+/* ── BACK TO TOP ────────────────────────────────────────── */
+.back-to-top {
+  position: fixed;
+  bottom: 2.2rem;
+  right: 2.2rem;
+  z-index: 200;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: rgba(10, 8, 6, 0.85);
+  border: 1px solid rgba(201, 168, 76, 0.3);
+  color: var(--c-gold);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transform: translateY(12px) scale(0.9);
+  transition: opacity 0.35s ease, transform 0.35s ease, border-color 0.25s ease, background 0.25s ease;
+  pointer-events: none;
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+.back-to-top svg { width: 16px; height: 16px; }
+.back-to-top.visible {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+  pointer-events: all;
+}
+.back-to-top:hover {
+  background: rgba(201, 168, 76, 0.15);
+  border-color: var(--c-gold);
+  box-shadow: 0 0 20px rgba(201, 168, 76, 0.25);
+}
+
+/* ── VIDEO PAUSE BUTTON ─────────────────────────────────── */
+.video-pause-btn {
+  position: absolute;
+  bottom: 1.4rem;
+  right: 1.4rem;
+  z-index: 4;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: rgba(10, 8, 6, 0.6);
+  border: 1px solid rgba(240, 232, 212, 0.2);
+  color: rgba(240, 232, 212, 0.7);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+.video-pause-btn:hover {
+  background: rgba(201, 168, 76, 0.2);
+  border-color: rgba(201, 168, 76, 0.5);
+  color: var(--c-gold);
+}
+
+/* ── HERO STARS ─────────────────────────────────────────── */
+.hero-stars {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* ── STAR TWINKLE ANIMATION ─────────────────────────────── */
+@keyframes star-twinkle {
+  0%, 100% { opacity: var(--op, 0.3); transform: scale(1); }
+  50% { opacity: calc(var(--op, 0.3) * 0.2); transform: scale(0.6); }
+}
+
+/* ── LOADER SUBTITLE ────────────────────────────────────── */
+.loader-subtitle {
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  font-style: italic;
+  color: var(--c-gold-dim);
+  letter-spacing: 0.2em;
+  opacity: 0;
+  animation: fade-in 0.5s 0.7s ease forwards;
+  margin-top: -0.6rem;
+}
+
+/* ── NAV LOGO AS LINK ───────────────────────────────────── */
+.nav-logo {
+  text-decoration: none;
+}
+
+/* ── FOOTER SOURCES ─────────────────────────────────────── */
+.footer-sources {
+  max-width: 600px;
+  text-align: center;
+}
+.footer-sources-title {
+  font-family: var(--font-ui);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--c-gold-dim);
+  margin-bottom: 1rem;
+}
+.footer-sources-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}
+.footer-sources-list li {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--c-text-dim);
+  line-height: 1.5;
+}
+.footer-sources-list em {
+  color: var(--c-cream-dim);
+}
+.footer-tagline-fr {
+  font-family: var(--font-body);
+  font-size: 0.82rem;
+  font-style: italic;
+  color: var(--c-stone-light);
+  letter-spacing: 0.06em;
+}
+
+/* ── PRINT STYLES ───────────────────────────────────────── */
+@media print {
+  .navbar, .chapter-tracker, .scroll-progress-bar,
+  .page-loader, .back-to-top, .video-pause-btn,
+  .hero-stars, .particles-container { display: none !important; }
+  .hero-section { height: auto; min-height: 0; }
+  #heroVideo { display: none; }
+  body { background: #fff; color: #000; }
+  .content-section { background: #fff !important; }
+  .section-title, .section-tag { color: #222 !important; }
+  .lead-text, .timeline-card p, .feature-card p { color: #444 !important; }
+}

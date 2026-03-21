@@ -1,62 +1,53 @@
 <!DOCTYPE html>
 <html lang="fr" dir="ltr">
-
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Ghalghai — L'Épopée du Peuple Ingouche. Une expérience immersive à travers l'histoire, la culture et la résilience des habitants des tours du Caucase." />
-  <meta name="keywords" content="Ingouche, Ingush, Ghalghai, Caucase, histoire, culture, tours, déportation, Ingouchie" />
-  <meta name="author" content="Ghalghai Project" />
-  <meta name="theme-color" content="#0a0806" />
+  <meta name="theme-color" content="#050403" />
+  <!-- iOS / PWA -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="format-detection" content="telephone=no" />
   <title>Ghalghai — L'Épopée du Peuple Ingouche</title>
 
-  <!-- Favicon SVG inline -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 36'%3E%3Cpath fill='%23c9a84c' fill-rule='evenodd' d='M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z'/%3E%3C/svg%3E" />
 
-  <!-- Open Graph -->
   <meta property="og:title" content="Ghalghai — L'Épopée du Peuple Ingouche" />
-  <meta property="og:description" content="Une expérience immersive à travers 12 000 ans d'histoire, culture et résilience du peuple ingouche du Caucase." />
-  <meta property="og:type" content="website" />
+  <meta property="og:description" content="Une expérience immersive à travers 12 000 ans d'histoire du peuple ingouche du Caucase." />
   <meta property="og:image" content="médias/hero.jpg" />
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Ghalghai — L'Épopée du Peuple Ingouche" />
-  <meta name="twitter:description" content="Une expérience immersive à travers l'histoire du peuple ingouche." />
-  <meta name="twitter:image" content="médias/hero.jpg" />
 
-  <!-- Fonts: removed Playfair Display (unused) -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,300;1,400&family=Inter:wght@300;400;500;600&family=Cinzel:wght@400;600;700&display=swap" rel="stylesheet" />
-
-  <!-- Preload critical asset -->
   <link rel="preload" as="image" href="médias/hero.jpg" />
 
   <link rel="stylesheet" href="styles/main.css" />
-  <link rel="stylesheet" href="styles/enhancements.css" />
 </head>
 
 <body>
 
-  <!-- SKIP NAVIGATION -->
+  <!-- SKIP NAV -->
   <a class="skip-link" href="#origins">Aller au contenu</a>
 
   <!-- SCROLL PROGRESS -->
-  <div id="scrollProgress" class="scroll-progress-bar" role="progressbar" aria-hidden="true"></div>
+  <div id="scrollBar" class="scroll-bar" role="progressbar" aria-hidden="true"></div>
 
   <!-- PAGE LOADER -->
-  <div id="pageLoader" class="page-loader" aria-hidden="true">
-    <div class="loader-inner">
-      <div class="loader-glyph">&#x2736;</div>
-      <div class="loader-text">Ghalghai</div>
-      <div class="loader-subtitle">ГIалгIай</div>
-      <div class="loader-bar">
-        <div class="loader-fill" id="loaderFill"></div>
-      </div>
+  <div id="loader" class="loader" aria-hidden="true">
+    <div class="loader-body">
+      <svg class="loader-tower" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36">
+        <path fill="currentColor" fill-rule="evenodd" d="M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z" />
+      </svg>
+      <p class="loader-name">Ghalghai</p>
+      <p class="loader-sub">ГIалгIай</p>
+      <div class="loader-track"><div class="loader-fill" id="loaderFill"></div></div>
     </div>
   </div>
 
-  <!-- FLOATING CHAPTER TRACKER -->
-  <nav class="chapter-tracker" id="chapterTracker" aria-label="Navigation par chapitres">
+  <!-- CHAPTER TRACKER -->
+  <nav class="ct" id="ct" aria-label="Navigation par chapitres">
     <div class="ct-label" id="ctLabel" aria-live="polite">Origines</div>
     <div class="ct-dots">
       <button class="ct-dot active" data-chapter="0" data-target="origins" aria-label="Chapitre I — Origines"></button>
@@ -64,627 +55,674 @@
       <button class="ct-dot" data-chapter="2" data-target="society" aria-label="Chapitre III — Société"></button>
       <button class="ct-dot" data-chapter="3" data-target="spirit" aria-label="Chapitre IV — Spiritualité"></button>
       <button class="ct-dot" data-chapter="4" data-target="empire" aria-label="Chapitre V — Empire"></button>
-      <button class="ct-dot" data-chapter="5" data-target="deportation" aria-label="Chapitre VI — Déportation 1944"></button>
+      <button class="ct-dot" data-chapter="5" data-target="deportation" aria-label="Chapitre VI — 1944"></button>
       <button class="ct-dot" data-chapter="6" data-target="modern" aria-label="Chapitre VII — Aujourd'hui"></button>
     </div>
   </nav>
 
   <!-- BACK TO TOP -->
-  <button class="back-to-top" id="backToTop" aria-label="Retour en haut de page">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-      <path d="M12 19V5M5 12l7-7 7 7" />
-    </svg>
+  <button class="btt" id="btt" aria-label="Retour en haut">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 19V5M5 12l7-7 7 7"/></svg>
   </button>
 
   <!-- NAVIGATION -->
   <nav id="navbar" class="navbar" aria-label="Navigation principale">
-    <a href="#hero" class="nav-logo" aria-label="Ghalghai — retour à l'accueil">
-      <span class="nav-logo-symbol">
-        <svg class="nav-tower-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36" aria-hidden="true" focusable="false">
-          <path fill="currentColor" fill-rule="evenodd" d="M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z" />
-        </svg>
-      </span>
-      <span class="nav-logo-text">Ghalghai</span>
+    <a href="#hero" class="nav-logo" aria-label="Ghalghai — accueil">
+      <svg class="nav-tower" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36" aria-hidden="true">
+        <path fill="currentColor" fill-rule="evenodd" d="M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z" />
+      </svg>
+      <span>Ghalghai</span>
     </a>
-    <button class="nav-hamburger" id="navHamburger" aria-label="Menu" aria-expanded="false" aria-controls="navLinks">
+    <button class="nav-burger" id="navBurger" aria-label="Menu" aria-expanded="false" aria-controls="navMenu">
       <span></span><span></span><span></span>
     </button>
-    <ul class="nav-links" id="navLinks" role="list">
-      <li><a href="#origins" class="nav-link">Origines</a></li>
-      <li><a href="#towers" class="nav-link">Les Tours</a></li>
-      <li><a href="#society" class="nav-link">Société</a></li>
-      <li><a href="#spirit" class="nav-link">Spiritualité</a></li>
-      <li><a href="#empire" class="nav-link">Empire</a></li>
-      <li><a href="#deportation" class="nav-link">1944</a></li>
-      <li><a href="#modern" class="nav-link">Aujourd'hui</a></li>
+    <ul class="nav-menu" id="navMenu" role="list">
+      <li><a href="#origins"     class="nav-link">Origines</a></li>
+      <li><a href="#towers"      class="nav-link">Les Tours</a></li>
+      <li><a href="#society"     class="nav-link">Société</a></li>
+      <li><a href="#spirit"      class="nav-link">Spiritualité</a></li>
+      <li><a href="#empire"      class="nav-link">Empire</a></li>
+      <li><a href="#deportation" class="nav-link nav-link--red">1944</a></li>
+      <li><a href="#modern"      class="nav-link">Aujourd'hui</a></li>
     </ul>
   </nav>
 
-  <!-- ═══════════════════════════════════════════════ HERO ══ -->
-  <section id="hero" class="hero-section" aria-label="Introduction">
+
+  <!-- ═══════════════════════════════════════════ HERO ═══ -->
+  <section id="hero" class="hero">
     <div class="hero-video-wrap">
-      <video id="heroVideo" autoplay muted loop playsinline poster="médias/hero.jpg" aria-hidden="true">
+      <video id="heroVideo" autoplay muted loop playsinline preload="none" poster="médias/hero.jpg" aria-hidden="true">
         <source src="médias/background-caucasus.mp4" type="video/mp4" />
       </video>
-      <div class="hero-overlay" aria-hidden="true"></div>
-      <div class="hero-noise" aria-hidden="true"></div>
+      <div class="hero-veil"></div>
     </div>
 
-    <!-- Star field -->
-    <div class="hero-stars" id="heroStars" aria-hidden="true"></div>
+    <div class="hero-grid-bg" aria-hidden="true"></div>
+    <div id="heroStars" class="hero-stars" aria-hidden="true"></div>
 
-    <!-- Video controls -->
-    <button class="video-pause-btn" id="videoPauseBtn" aria-label="Mettre en pause la vidéo"></button>
+    <button class="video-btn" id="videoBtn" aria-label="Pause vidéo"></button>
 
-    <div class="hero-content" data-parallax="0.4">
+    <div class="hero-content">
       <div class="hero-eyebrow" aria-hidden="true">
-        <span class="eyebrow-line"></span>
-        <span class="eyebrow-star">&#x2736;</span>
-        <span class="eyebrow-line"></span>
+        <span class="eyebrow-bar"></span>
+        <span class="eyebrow-star">✦</span>
+        <span class="eyebrow-bar"></span>
       </div>
 
-      <h1 class="hero-title">
-        <span class="hero-word" style="--i:0">G</span><span class="hero-word" style="--i:1">h</span><span class="hero-word" style="--i:2">a</span><span class="hero-word" style="--i:3">l</span><span class="hero-word" style="--i:4">g</span><span class="hero-word" style="--i:5">h</span><span class="hero-word" style="--i:6">a</span><span class="hero-word" style="--i:7">i</span>
+      <h1 class="hero-title" aria-label="Ghalghai">
+        <span class="ht-row ht-row--top">
+          <span class="ht-char" style="--i:0">G</span><span class="ht-char" style="--i:1">H</span><span class="ht-char" style="--i:2">A</span><span class="ht-char" style="--i:3">L</span>
+        </span>
+        <span class="ht-divider" aria-hidden="true"></span>
+        <span class="ht-row ht-row--bot">
+          <span class="ht-char" style="--i:4">G</span><span class="ht-char" style="--i:5">H</span><span class="ht-char" style="--i:6">A</span><span class="ht-char" style="--i:7">I</span>
+        </span>
       </h1>
 
-      <div class="hero-cyrillic-badge">
-        <span class="cyrillic-script" lang="inh">ГIалгIай</span>
-        <span class="cyrillic-note">Alphabet ingouche</span>
+      <div class="hero-cyrillic">
+        <span lang="inh">ГIалгIай</span>
+        <span class="hc-dot">·</span>
+        <span>Les Habitants des Tours</span>
       </div>
 
-      <h2 class="hero-subtitle">Les Habitants des Tours</h2>
       <p class="hero-desc">L'épopée millénaire d'un peuple du Caucase,<br>forgé entre ciel et pierre, honneur et résilience.</p>
 
-      <a href="#origins" class="hero-cta" id="heroCta">
-        <span class="cta-text">Entrer dans l'Histoire</span>
-        <span class="cta-arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5">
-            <path d="M12 5v14M5 12l7 7 7-7" />
-          </svg>
-        </span>
-      </a>
+      <div class="hero-actions">
+        <a href="#origins" class="btn-primary" id="heroCta">
+          <span>Entrer dans l'Histoire</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
+        </a>
+        <a href="#chapters-nav" class="btn-outline">
+          <span>VII Chapitres</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+      </div>
+
+      <div class="hero-meta" aria-hidden="true">
+        <span>10 000 av. J.-C.</span>
+        <span class="hm-sep">——</span>
+        <span>Aujourd'hui</span>
+      </div>
     </div>
 
-    <div class="hero-scroll-indicator" aria-hidden="true">
-      <div class="scroll-line"></div>
+    <div class="hero-scroll" aria-hidden="true">
+      <span class="hs-label">Défiler</span>
+      <span class="hs-line"></span>
     </div>
   </section>
 
 
-  <!-- ════════════════════════════════════ ORIGINES ══ -->
-  <section id="origins" class="content-section section-dark" data-chapter-name="Origines" data-chapter-idx="0">
-    <div class="section-bg-parallax" data-parallax-bg="0.3" data-bg="médias/origins.png" aria-hidden="true"></div>
-    <div class="section-overlay dark-overlay" aria-hidden="true"></div>
+  <!-- ════════════════════════════════════════ TICKER ═══ -->
+  <div class="ticker" aria-label="Faits clés" role="marquee">
+    <div class="ticker-track" id="tickerTrack">
+      <span>✦ 10 000 av. J.C. — Premières migrations néolithiques au Caucase</span>
+      <span>✦ Culture de Koban — Maîtrise exceptionnelle de la métallurgie du bronze</span>
+      <span>✦ Plus de 1 000 tours classées au patrimoine mondial</span>
+      <span>✦ Dzurdzuks — premiers Ingouches dans les sources géorgiennes médiévales</span>
+      <span>✦ Teip · Shahra · Mekhk — démocratie ancestrale sans roi ni aristocratie</span>
+      <span>✦ 23 Février 1944 — Opération Lentille · Déportation totale du peuple</span>
+      <span>✦ 98% de la population pratique l'islam sunnite aujourd'hui</span>
+      <span>✦ 4 Juin 1992 — Création de la République d'Ingouchie</span>
+    </div>
+  </div>
+
+
+  <!-- ══════════════════════════════ CHAPITRE GRID ═══ -->
+  <section id="chapters-nav" class="section section--chapters" aria-label="Aperçu des chapitres">
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag">Chapitre I</span>
-        <h2 class="section-title">Aux Racines du Temps</h2>
-        <p class="section-subtitle">10 000 av. J.-C. — IV<sup>e</sup> siècle av. J.-C.</p>
+      <div class="section-prelude" data-animate>
+        <span class="prelude-line"></span>
+        <span class="prelude-text">VII Chapitres · Une épopée</span>
+        <span class="prelude-line"></span>
       </div>
 
-      <div class="intro-block" data-animate="fade-up" data-delay="100">
-        <p class="lead-text drop-cap">Le peuple ingouche se désignant lui-même par l'endonyme <em>Ghalghai</em>, constitue l'une des nations autochtones les plus anciennes du Caucase central. Le terme dérive de « ghal » (tour ou forteresse) et « ghai » (habitants) — littéralement les <strong>habitants des tours</strong>.</p>
+      <div class="ch-grid">
+        <a href="#origins"     class="ch-card ch-card--lg"       data-animate style="--d:0s">
+          <span class="ch-num">01</span>
+          <span class="ch-name">Origines</span>
+          <span class="ch-era">10 000 av. J.C.</span>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#towers"      class="ch-card"                   data-animate style="--d:.07s">
+          <span class="ch-num">02</span>
+          <span class="ch-name">Les Tours</span>
+          <span class="ch-era">IX–XV<sup>e</sup> s.</span>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#society"     class="ch-card"                   data-animate style="--d:.14s">
+          <span class="ch-num">03</span>
+          <span class="ch-name">Société</span>
+          <span class="ch-era">Teip · Ezdel</span>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#spirit"      class="ch-card"                   data-animate style="--d:.21s">
+          <span class="ch-num">04</span>
+          <span class="ch-name">Spiritualité</span>
+          <span class="ch-era">Islam · Zikr</span>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#empire"      class="ch-card"                   data-animate style="--d:.28s">
+          <span class="ch-num">05</span>
+          <span class="ch-name">Empire</span>
+          <span class="ch-era">1770 — 1917</span>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#deportation" class="ch-card ch-card--memorial" data-animate style="--d:.35s">
+          <span class="ch-num">06</span>
+          <span class="ch-name">1944</span>
+          <span class="ch-era">Opération Lentille</span>
+          <span class="ch-arr">→</span>
+        </a>
+        <a href="#modern"      class="ch-card"                   data-animate style="--d:.42s">
+          <span class="ch-num">07</span>
+          <span class="ch-name">Aujourd'hui</span>
+          <span class="ch-era">1992 — ∞</span>
+          <span class="ch-arr">→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════ DIVIDER ═══ -->
+  <div class="divider" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ══════════════════════════════════ ORIGINES ═══ -->
+  <section id="origins" class="section section--origins" data-chapter-idx="0" data-chapter-name="Origines">
+    <div class="s-bg" style="background-image:url('médias/origins.png')" aria-hidden="true"></div>
+    <div class="s-overlay" aria-hidden="true"></div>
+    <div class="s-decor-num" aria-hidden="true">01</div>
+
+    <div class="container">
+      <header class="s-head" data-animate>
+        <span class="ch-label">Chapitre I</span>
+        <h2 class="s-title">Aux Racines du Temps</h2>
+        <p class="s-era">10 000 av. J.-C. — IV<sup>e</sup> siècle av. J.-C.</p>
+      </header>
+
+      <div class="lead-block" data-animate>
+        <p class="lead drop-cap">Le peuple ingouche se désignant lui-même par l'endonyme <em>Ghalghai</em>, constitue l'une des nations autochtones les plus anciennes du Caucase central. Le terme dérive de <strong>« ghal »</strong> (tour) et <strong>« ghai »</strong> (habitants) — littéralement <strong>les habitants des tours</strong>.</p>
       </div>
 
-      <div class="timeline" data-animate="fade-up" data-delay="200">
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <span class="timeline-year">10 000</span>
-            <span class="timeline-era">av. J.-C.</span>
+      <div class="timeline" data-animate>
+        <div class="tl-item">
+          <div class="tl-marker">
+            <span class="tl-year">10 000</span>
+            <span class="tl-bc">av. J.-C.</span>
           </div>
-          <div class="timeline-card">
+          <div class="tl-card">
             <h3>Migration du Croissant Fertile</h3>
             <p>Des populations proto-ingouches migrent depuis le Croissant Fertile vers les hautes terres caucasiennes, apportant l'élevage et l'agriculture irriguée — s'adaptant aux conditions des montagnes.</p>
-            <div class="card-extra">
-              <p>Ces migrations néolithiques dessinent les premières empreintes d'une civilisation montagnarde unique. Les traces archéologiques attestent d'une sédentarisation progressive dans les gorges du Grand Caucase, favorisant le développement d'une culture matérielle distincte dès le 7<sup>e</sup> millénaire av. J.-C.</p>
+            <div class="tl-extra">
+              <p>Ces migrations néolithiques dessinent les premières empreintes d'une civilisation montagnarde unique. Les traces archéologiques attestent d'une sédentarisation progressive dans les gorges du Grand Caucase dès le 7<sup>e</sup> millénaire av. J.-C.</p>
             </div>
-            <button class="expand-btn" aria-expanded="false" aria-controls="">Lire plus <span class="expand-arrow" aria-hidden="true">↓</span></button>
+            <button class="btn-expand" aria-expanded="false">Lire plus <span class="expand-arrow">↓</span></button>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <span class="timeline-year">4 000</span>
-            <span class="timeline-era">av. J.-C.</span>
+        <div class="tl-item">
+          <div class="tl-marker">
+            <span class="tl-year">4 000</span>
+            <span class="tl-bc">av. J.-C.</span>
           </div>
-          <div class="timeline-card">
+          <div class="tl-card">
             <h3>Culture Déné-Caucasienne</h3>
             <p>Émergence de la culture déné-caucasienne. Apparition de la roue (vers 3 000 av. J.-C.) et domestication du cheval. Des parallèles linguistiques suggèrent un lien avec les Hourrites de Mésopotamie.</p>
-            <div class="card-extra">
-              <p>La famille linguistique nakh-daghestanienne, dont l'ingouche fait partie, constitue l'un des groupes les plus anciens du Caucase. Certains linguistes tracent des connexions lointaines avec le sumérien et le hourrite, suggérant une origine commune dans le « nœud caucasien » il y a plus de 8 000 ans.</p>
+            <div class="tl-extra">
+              <p>La famille linguistique nakh-daghestanienne constitue l'un des groupes les plus anciens du Caucase. Certains linguistes tracent des connexions lointaines avec le sumérien et le hourrite, suggérant une origine commune il y a plus de 8 000 ans.</p>
             </div>
-            <button class="expand-btn" aria-expanded="false">Lire plus <span class="expand-arrow" aria-hidden="true">↓</span></button>
+            <button class="btn-expand" aria-expanded="false">Lire plus <span class="expand-arrow">↓</span></button>
           </div>
         </div>
-        <div class="timeline-item">
-          <div class="timeline-marker">
-            <span class="timeline-year">1 200</span>
-            <span class="timeline-era">av. J.-C.</span>
+        <div class="tl-item">
+          <div class="tl-marker">
+            <span class="tl-year">1 200</span>
+            <span class="tl-bc">av. J.-C.</span>
           </div>
-          <div class="timeline-card">
+          <div class="tl-card">
             <h3>Culture de Koban</h3>
-            <p>Apogée de la culture de Koban — maîtrise exceptionnelle de la métallurgie du cuivre, de l'or, de l'argent et du fer. Des dagues, armures et vaisselles finement décorées témoignent d'un savoir-faire unique.</p>
-            <div class="card-extra">
-              <p>Les objets de la culture de Koban, retrouvés depuis la Pologne jusqu'en Perse, révèlent un réseau commercial étendu. Les bronziers ingouches maîtrisaient l'alliage à des teneurs en étain précises (8–12%) pour optimiser dureté et malléabilité — un savoir égal à celui des meilleurs ateliers du monde antique.</p>
+            <p>Apogée de la culture de Koban — maîtrise exceptionnelle de la métallurgie du cuivre, de l'or, de l'argent et du fer. Des objets retrouvés depuis la Pologne jusqu'en Perse.</p>
+            <div class="tl-extra">
+              <p>Les bronziers ingouches maîtrisaient l'alliage à des teneurs en étain précises (8–12%) — un savoir égal à celui des meilleurs ateliers du monde antique.</p>
             </div>
-            <button class="expand-btn" aria-expanded="false">Lire plus <span class="expand-arrow" aria-hidden="true">↓</span></button>
-            <div class="card-tag">Nazran · Muzhichi · Yi-E-Borz</div>
+            <button class="btn-expand" aria-expanded="false">Lire plus <span class="expand-arrow">↓</span></button>
+            <span class="tl-tag">Nazran · Muzhichi · Yi-E-Borz</span>
           </div>
         </div>
       </div>
 
-      <div class="quote-block" data-animate="fade-up" data-delay="300">
-        <blockquote>
-          <p>« Les ancêtres des Ingouches de cette période sont mentionnés dans les sources géorgiennes sous le nom de <em>Dzurdzuks</em> — des guerriers des hautes vallées, insoumis et indomptés. »</p>
-        </blockquote>
-      </div>
+      <blockquote class="pullquote" data-animate>
+        <p>« Les ancêtres des Ingouches sont mentionnés dans les sources géorgiennes sous le nom de <em>Dzurdzuks</em> — des guerriers des hautes vallées, insoumis et indomptés. »</p>
+      </blockquote>
     </div>
   </section>
 
-  <div class="ornamental-divider" aria-hidden="true">
-    <div class="divider-line"></div>
-    <div class="divider-symbol">&#x2736;</div>
-    <div class="divider-line"></div>
-  </div>
 
-  <!-- ════════════════════════════════════ LES TOURS ══ -->
-  <section id="towers" class="content-section section-stone" data-chapter-name="Les Tours" data-chapter-idx="1">
-    <div class="section-bg-parallax" data-parallax-bg="0.25" data-bg="médias/tower.webp" aria-hidden="true"></div>
-    <div class="section-overlay stone-overlay" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ═══════════════════════════════════ LES TOURS ═══ -->
+  <section id="towers" class="section section--towers" data-chapter-idx="1" data-chapter-name="Les Tours">
+    <div class="s-bg" style="background-image:url('médias/tower.webp')" aria-hidden="true"></div>
+    <div class="s-overlay s-overlay--stone" aria-hidden="true"></div>
+    <div class="s-decor-num" aria-hidden="true">02</div>
+
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag">Chapitre II</span>
-        <h2 class="section-title">L'Architecture de Pierre</h2>
-        <p class="section-subtitle">IX<sup>e</sup> — XV<sup>e</sup> siècle · Les Vainakh Bâtisseurs</p>
-      </div>
+      <header class="s-head" data-animate>
+        <span class="ch-label">Chapitre II</span>
+        <h2 class="s-title">L'Architecture de Pierre</h2>
+        <p class="s-era">IX<sup>e</sup> — XV<sup>e</sup> siècle · Les Vainakh Bâtisseurs</p>
+      </header>
 
-      <div class="two-col-layout" data-animate="fade-up" data-delay="100">
-        <div class="col-text">
-          <p class="lead-text">Le retrait forcé dans les montagnes sous la pression des invasions mongoles a catalysé le développement d'une <strong>architecture de pierre unique au monde</strong>.</p>
+      <div class="towers-layout" data-animate>
+        <div class="towers-visual">
+          <div class="tower-display" aria-hidden="true">
+            <svg class="tower-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36">
+              <path fill="currentColor" fill-rule="evenodd" d="M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z" />
+            </svg>
+            <div class="tower-glow" aria-hidden="true"></div>
+          </div>
+          <div class="tower-names">
+            <span>Egikal</span><span class="tn-sep">✦</span>
+            <span>Targim</span><span class="tn-sep">✦</span>
+            <span>Khamkhi</span><span class="tn-sep">✦</span>
+            <span>Vovnushki</span>
+          </div>
+        </div>
+        <div class="towers-info">
+          <p class="lead">Le retrait forcé dans les montagnes sous la pression des invasions mongoles a catalysé le développement d'une <strong>architecture de pierre unique au monde</strong>.</p>
           <p>Chaque clan (<em>Teip</em>) visait à ériger sa propre tour — à la fois habitation, point d'observation et forteresse défensive. Ces structures reflètent une ingénierie remarquable traversée par les siècles.</p>
-        </div>
-        <div class="col-stats">
-          <div class="stat-card">
-            <span class="stat-number" data-count="30" data-suffix="m">30<span class="stat-unit">m</span></span>
-            <span class="stat-label">Hauteur des tours de combat</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="6">6</span>
-            <span class="stat-label">Niveaux construits à la main</span>
-          </div>
-          <div class="stat-card">
-            <span class="stat-number" data-count="1000" data-prefix="+">+1000</span>
-            <span class="stat-label">Tours classées au patrimoine</span>
+          <div class="stats-row">
+            <div class="stat-pill">
+              <span class="sp-num" data-count="30" data-suffix="m">30m</span>
+              <span class="sp-label">Hauteur max.</span>
+            </div>
+            <div class="stat-pill">
+              <span class="sp-num" data-count="6">6</span>
+              <span class="sp-label">Niveaux</span>
+            </div>
+            <div class="stat-pill">
+              <span class="sp-num" data-count="1000" data-prefix="+">+1000</span>
+              <span class="sp-label">Tours classées</span>
+            </div>
           </div>
         </div>
       </div>
 
-      <div class="features-grid" data-animate="fade-up" data-delay="200">
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">&#x25B2;</div>
+      <div class="feat-grid" data-animate>
+        <div class="feat-card">
+          <div class="feat-icon">▲</div>
           <h3>Tours de Combat (Vow)</h3>
-          <p>S'élevant jusqu'à 25–30 mètres, à 5–6 étages avec rétrécissement progressif. L'entrée au 2<sup>e</sup> étage, accessible par échelle mobile, rendait l'assaut quasiment impossible.</p>
+          <p>S'élevant jusqu'à 25–30 mètres, à 5–6 étages. L'entrée au 2<sup>e</sup> étage, accessible par échelle mobile, rendait l'assaut quasiment impossible.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">&#x2302;</div>
+        <div class="feat-card">
+          <div class="feat-icon">⌂</div>
           <h3>Tours Résidentielles (Ghal)</h3>
-          <p>Foyers des clans, construites en maçonnerie de pierre sèche avec une précision millimétrée — les premières constructions sans mortier résistent encore aux séismes.</p>
+          <p>Foyers des clans, construites en maçonnerie de pierre sèche avec une précision millimétrée — résistant encore aux séismes après des siècles.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">&#x26B0;</div>
+        <div class="feat-card">
+          <div class="feat-icon">⊕</div>
           <h3>Villes des Morts</h3>
-          <p>Nécropoles composées de cryptes hors sol en pierre sur des crêtes dominantes — une cosmogonie où les défunts continuaient de veiller sur les vivants depuis les hauteurs.</p>
+          <p>Nécropoles de cryptes en pierre sur des crêtes dominantes — une cosmogonie où les défunts veillaient sur les vivants depuis les hauteurs.</p>
         </div>
-        <div class="feature-card">
-          <div class="feature-icon" aria-hidden="true">&#x25C6;</div>
+        <div class="feat-card">
+          <div class="feat-icon">◆</div>
           <h3>Toits Pyramidaux</h3>
-          <p>Conçus pour dévier les projectiles et offrir une résistance maximale aux séismes. Un système de gradins croisés distribue les forces sur toute la structure.</p>
-        </div>
-      </div>
-
-      <div class="complex-showcase" data-animate="fade-up" data-delay="300">
-        <div class="complex-label">Complexes emblématiques du Caucase</div>
-        <div class="complex-names">
-          <span class="complex-name">Egikal</span>
-          <span class="complex-sep" aria-hidden="true">&#x2736;</span>
-          <span class="complex-name">Targim</span>
-          <span class="complex-sep" aria-hidden="true">&#x2736;</span>
-          <span class="complex-name">Khamkhi</span>
-          <span class="complex-sep" aria-hidden="true">&#x2736;</span>
-          <span class="complex-name">Vovnushki</span>
+          <p>Conçus pour dévier les projectiles. Un système de gradins croisés distribue les forces sismiques sur toute la structure.</p>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="ornamental-divider" aria-hidden="true">
-    <div class="divider-line"></div>
-    <div class="divider-symbol">&#x2736;</div>
-    <div class="divider-line"></div>
-  </div>
 
-  <!-- ════════════════════════════════════ SOCIÉTÉ ══ -->
-  <section id="society" class="content-section section-warm" data-chapter-name="Société" data-chapter-idx="2">
-    <div class="section-bg-parallax" data-parallax-bg="0.2" data-bg="médias/culture.jpg" aria-hidden="true"></div>
-    <div class="section-overlay warm-overlay" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ═══════════════════════════════════ SOCIÉTÉ ═══ -->
+  <section id="society" class="section section--society" data-chapter-idx="2" data-chapter-name="Société">
+    <div class="s-bg" style="background-image:url('médias/culture.jpg')" aria-hidden="true"></div>
+    <div class="s-overlay s-overlay--warm" aria-hidden="true"></div>
+    <div class="s-decor-num" aria-hidden="true">03</div>
+
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag">Chapitre III</span>
-        <h2 class="section-title">L'Organisation du Clan</h2>
-        <p class="section-subtitle">La Structure Sociale et l'Ezdel</p>
-      </div>
+      <header class="s-head" data-animate>
+        <span class="ch-label">Chapitre III</span>
+        <h2 class="s-title">L'Organisation du Clan</h2>
+        <p class="s-era">La Structure Sociale et l'Ezdel</p>
+      </header>
 
-      <div class="cols-3" data-animate="fade-up" data-delay="100">
-        <div class="pillar-card">
-          <div class="pillar-number" aria-hidden="true">01</div>
+      <div class="pillars-grid" data-animate>
+        <div class="p-card">
+          <div class="p-num">01</div>
           <h3>La Grande Famille</h3>
-          <p>Cellule de base de la reproduction biologique et sociale. Fondement de toute organisation supérieure, unité indivisible de l'appartenance.</p>
+          <p>Cellule de base de la reproduction biologique et sociale. Fondement de toute organisation supérieure, unité indivisible.</p>
         </div>
-        <div class="pillar-card pillar-featured">
-          <div class="pillar-number" aria-hidden="true">02</div>
-          <h3>Le <span tabindex="0" data-tooltip="Clan ingouche : groupe de familles partageant un ancêtre commun, identifié à une tour et un territoire montagnard.">Teip</span> — Clan</h3>
-          <p>Groupe de familles descendant d'un ancêtre commun, identifié à une tour et un territoire. Le Teip est l'âme de l'identité ingouche.</p>
+        <div class="p-card p-card--feat">
+          <div class="p-num">02</div>
+          <h3>Le <span tabindex="0" data-tooltip="Clan ingouche : groupe de familles partageant un ancêtre commun, identifié à une tour et un territoire.">Teip</span> — Clan</h3>
+          <p>Groupe de familles descendant d'un ancêtre commun, identifié à une tour et un territoire. L'âme de l'identité ingouche.</p>
         </div>
-        <div class="pillar-card">
-          <div class="pillar-number" aria-hidden="true">03</div>
-          <h3>La <span tabindex="0" data-tooltip="Union territoriale de plusieurs Teip partageant une même gorge de montagne — entité de défense et d'entraide.">Shahra</span></h3>
-          <p>Union de plusieurs clans habitant une même gorge — Dzherakh, Khamkhin, Tsorin. Société territoriale d'entraide et de défense.</p>
+        <div class="p-card">
+          <div class="p-num">03</div>
+          <h3>La <span tabindex="0" data-tooltip="Union territoriale de plusieurs Teip partageant une même gorge de montagne.">Shahra</span></h3>
+          <p>Union de plusieurs clans habitant une même gorge — Dzherakh, Khamkhin, Tsorin. Société d'entraide et de défense.</p>
         </div>
-        <div class="pillar-card">
-          <div class="pillar-number" aria-hidden="true">04</div>
-          <h3>Le <span tabindex="0" data-tooltip="&quot;Pays&quot; en ingouche — l'union de toutes les Shahra formant la nation ingouche, gouvernée par le Mekhk-Khel.">Mekhk</span> — Nation</h3>
-          <p>L'union de toutes les sociétés — un micro-polis démocratique sans monarque ni aristocratie héréditaire. Un modèle unique d'auto-gouvernance.</p>
+        <div class="p-card">
+          <div class="p-num">04</div>
+          <h3>Le <span tabindex="0" data-tooltip="&quot;Pays&quot; en ingouche — l'union de toutes les Shahra formant la nation.">Mekhk</span> — Nation</h3>
+          <p>L'union de toutes les sociétés — un micro-polis démocratique sans monarque ni aristocratie héréditaire.</p>
         </div>
-        <div class="pillar-card pillar-featured">
-          <div class="pillar-number" aria-hidden="true">05</div>
+        <div class="p-card p-card--feat">
+          <div class="p-num">05</div>
           <h3>Le Mekhk-Khel</h3>
-          <p>Le Conseil du Pays — assemblée d'anciens qui statue sur la guerre, gère les litiges fonciers, régule le commerce. Démocratie directe ancestrale.</p>
+          <p>Le Conseil du Pays — assemblée d'anciens statuant sur la guerre, les litiges fonciers, le commerce. Démocratie directe ancestrale.</p>
         </div>
-        <div class="pillar-card">
-          <div class="pillar-number" aria-hidden="true">06</div>
-          <h3>L'<span tabindex="0" data-tooltip="Code d'honneur ingouche non écrit : &quot;pesée&quot; constante de ses propres actions au regard de la morale collective et ancestrale.">Ezdel</span> — La Pesée</h3>
-          <p>Code de conduite non écrit. « Ezdel » signifie <em>pesée</em> — une mesure constante de ses propres actions au regard de la morale collective.</p>
+        <div class="p-card">
+          <div class="p-num">06</div>
+          <h3>L'<span tabindex="0" data-tooltip="Code d'honneur ingouche non écrit — pesée constante de ses propres actions au regard de la morale collective.">Ezdel</span> — La Pesée</h3>
+          <p>Code de conduite non écrit. « Ezdel » signifie <em>pesée</em> — une mesure constante de ses actes au regard de la morale collective.</p>
         </div>
       </div>
 
-      <div class="ezdel-pillars" data-animate="fade-up" data-delay="200">
+      <div class="ezdel-block" data-animate>
         <h3 class="ezdel-title">Les Piliers de l'Ezdel</h3>
-        <div class="ezdel-grid">
-          <div class="ezdel-item">
-            <span class="ezdel-word">Èzdiy</span>
-            <span class="ezdel-def">Comportement noble et courtois</span>
-          </div>
-          <div class="ezdel-item">
-            <span class="ezdel-word">Siy</span>
-            <span class="ezdel-def">Préservation absolue de l'honneur</span>
-          </div>
-          <div class="ezdel-item">
-            <span class="ezdel-word">Yakh</span>
-            <span class="ezdel-def">Ambition noble — surpasser en vertu</span>
-          </div>
-          <div class="ezdel-item">
-            <span class="ezdel-word">Ghurkh</span>
-            <span class="ezdel-def">Conscience et compassion</span>
-          </div>
-          <div class="ezdel-item ezdel-wide">
-            <span class="ezdel-word">Hospitalité</span>
-            <span class="ezdel-def">Devoir sacré — protéger l'invité au péril de sa propre vie</span>
-          </div>
+        <div class="ezdel-tags">
+          <div class="ez-tag"><span class="ez-w">Èzdiy</span><span class="ez-d">Comportement noble et courtois</span></div>
+          <div class="ez-tag"><span class="ez-w">Siy</span><span class="ez-d">Préservation absolue de l'honneur</span></div>
+          <div class="ez-tag ez-wide"><span class="ez-w">Yakh</span><span class="ez-d">Ambition noble — surpasser en vertu</span></div>
+          <div class="ez-tag"><span class="ez-w">Ghurkh</span><span class="ez-d">Conscience et compassion</span></div>
+          <div class="ez-tag ez-wide"><span class="ez-w">Hospitalité</span><span class="ez-d">Devoir sacré — protéger l'invité au péril de sa propre vie</span></div>
         </div>
       </div>
     </div>
   </section>
 
-  <div class="ornamental-divider" aria-hidden="true">
-    <div class="divider-line"></div>
-    <div class="divider-symbol">&#x2736;</div>
-    <div class="divider-line"></div>
-  </div>
 
-  <!-- ════════════════════════════════════ SPIRITUALITÉ ══ -->
-  <section id="spirit" class="content-section section-mystical" data-chapter-name="Spiritualité" data-chapter-idx="3">
-    <div class="section-bg-parallax" data-parallax-bg="0.2" data-bg="médias/spirit.png" aria-hidden="true"></div>
-    <div class="section-overlay mystical-overlay" aria-hidden="true"></div>
-    <div class="particles-container" id="particlesContainer" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ══════════════════════════════ SPIRITUALITÉ ═══ -->
+  <section id="spirit" class="section section--spirit" data-chapter-idx="3" data-chapter-name="Spiritualité">
+    <div class="s-bg" style="background-image:url('médias/spirit.png')" aria-hidden="true"></div>
+    <div class="s-overlay s-overlay--mystical" aria-hidden="true"></div>
+    <div id="particlesContainer" class="particles-field" aria-hidden="true"></div>
+    <div class="s-decor-num" aria-hidden="true">04</div>
+
     <div class="container">
+      <header class="s-head" data-animate>
+        <span class="ch-label">Chapitre IV</span>
+        <h2 class="s-title">L'Âme du Caucase</h2>
+        <p class="s-era">L'Islam — Foi, Résistance &amp; Identité Vainakh</p>
+      </header>
 
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag">Chapitre IV</span>
-        <h2 class="section-title">L'Âme du Caucase</h2>
-        <p class="section-subtitle">L'Islam — Foi, Résistance &amp; Identité Vainakh</p>
-      </div>
-
-      <div class="zikr-universe" data-animate="fade-up" data-delay="100" aria-hidden="true">
-        <div class="zikr-orbit zikr-orbit-1"></div>
-        <div class="zikr-orbit zikr-orbit-2"></div>
-        <div class="zikr-orbit zikr-orbit-3"></div>
-        <div class="zikr-core">
-          <span class="zikr-arabic" lang="ar" dir="rtl">لا إله إلا الله</span>
-          <span class="zikr-label">Shahada</span>
+      <div class="zikr-wrap" data-animate aria-hidden="true">
+        <div class="zikr-uni">
+          <div class="zikr-orbit zo-1"></div>
+          <div class="zikr-orbit zo-2"></div>
+          <div class="zikr-orbit zo-3"></div>
+          <div class="zikr-core">
+            <span class="zikr-ar" lang="ar" dir="rtl">لا إله إلا الله</span>
+            <span class="zikr-lbl">Shahada</span>
+          </div>
         </div>
       </div>
 
-      <div class="intro-block" data-animate="fade-up" data-delay="120">
-        <p class="lead-text">Le peuple ingouche embrasse l'<strong>islam sunnite</strong> (médhèb Chaïi'ite) comme pilier central de son identité. Née de la résistance à la colonisation impériale russe, cette foi est indissociable de la mémoire vainakh et du code sacré de l'<em tabindex="0" data-tooltip="Code d'honneur ingouche — mesure constante de ses propres actions au regard de la morale collective.">Ezdel</em>.</p>
-      </div>
+      <p class="lead text-c" data-animate>Le peuple ingouche embrasse l'<strong>islam sunnite</strong> (médhèb Chaïi'ite) comme pilier central de son identité. Née de la résistance à la colonisation impériale russe, cette foi est indissociable de la mémoire vainakh.</p>
 
-      <div class="faith-pillars" data-animate="fade-up" data-delay="150">
-
-        <div class="faith-pillar">
-          <div class="faith-icon-wrap" aria-hidden="true">
-            <svg class="faith-svg-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-              <path d="M20,6 A12,12 0 1,0 32,18 A8,8 0 1,1 20,6 Z" />
-              <path d="M20,6 V2M26,8 L29,5M30,14 L34,12" />
+      <div class="faith-grid" data-animate>
+        <div class="faith-card">
+          <div class="faith-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <path d="M20,6 A12,12 0 1,0 32,18 A8,8 0 1,1 20,6 Z"/><path d="M20,6 V2M26,8 L29,5M30,14 L34,12"/>
             </svg>
           </div>
           <h3>La Foi comme Résistance</h3>
-          <p>Face aux tentatives de christianisation forcée de l'Empire russe, les Ingouches adoptent collectivement l'islam au XIX<sup>e</sup> siècle. <strong>Non comme soumission, mais comme bouclier identitaire</strong> — la religion devient l'acte politique le plus fort d'un peuple qui refuse l'assimilation.</p>
+          <p>Face aux tentatives de christianisation forcée de l'Empire russe, les Ingouches adoptent collectivement l'islam. <strong>Non comme soumission, mais comme bouclier identitaire.</strong></p>
         </div>
-
-        <div class="faith-pillar faith-pillar-center">
-          <div class="faith-icon-wrap" aria-hidden="true">
-            <svg class="faith-svg-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-              <circle cx="20" cy="20" r="16" />
-              <circle cx="20" cy="20" r="9" />
-              <circle cx="20" cy="20" r="3" />
-              <line x1="20" y1="4" x2="20" y2="1" />
-              <line x1="20" y1="36" x2="20" y2="39" />
-              <line x1="4" y1="20" x2="1" y2="20" />
-              <line x1="36" y1="20" x2="39" y2="20" />
+        <div class="faith-card faith-card--center">
+          <div class="faith-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="20" cy="20" r="16"/><circle cx="20" cy="20" r="9"/><circle cx="20" cy="20" r="3"/>
+              <line x1="20" y1="4" x2="20" y2="1"/><line x1="36" y1="20" x2="39" y2="20"/>
             </svg>
           </div>
-          <h3>La <em tabindex="0" data-tooltip="Confrérie soufie — voie spirituelle de rapprochement de Dieu par la dévotion, sous la guidance d'un Cheikh.">Tariqa</em> Qâdiriyya</h3>
-          <p>Introduite par le Sheikh <strong>Kunta-Haji Kishiev</strong> (XIX<sup>e</sup> s.), la Qâdiriyya façonne en profondeur la spiritualité ingouche. Cette voie soufie enseigne la purification de l'âme (<em>tazkiyya</em>), l'amour de l'Unique, et la paix intérieure face à l'oppresseur.</p>
+          <h3>La Tariqa Qâdiriyya</h3>
+          <p>Introduite par le Sheikh <strong>Kunta-Haji Kishiev</strong> au XIX<sup>e</sup> s., cette voie soufie enseigne la purification de l'âme et la paix intérieure face à l'oppresseur.</p>
         </div>
-
-        <div class="faith-pillar">
-          <div class="faith-icon-wrap" aria-hidden="true">
-            <svg class="faith-svg-icon" viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
-              <circle cx="20" cy="20" r="15" stroke-dasharray="3 4" />
-              <circle cx="20" cy="20" r="9" stroke-dasharray="3 4" style="animation:zikr-spin 8s linear infinite reverse" />
-              <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none" />
+        <div class="faith-card">
+          <div class="faith-icon">
+            <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round">
+              <circle cx="20" cy="20" r="15" stroke-dasharray="3 4"/>
+              <circle cx="20" cy="20" r="9" stroke-dasharray="3 4"/>
+              <circle cx="20" cy="20" r="3" fill="currentColor" stroke="none"/>
             </svg>
           </div>
-          <h3>Le <em tabindex="0" data-tooltip="Remémoration de Dieu — pratique soufie de répétition de formules sacrées en cercle collectif, rythmique et méditatif.">Zikr</em> — La Remémoration</h3>
-          <p>Au cœur de la pratique soufie ingouche, le Zikr réunit la communauté en cercle. Chant collectif, respiration rythmée, remémoration du nom de Dieu — une tradition vivante transmise de génération en génération dans les gorges du Grand Caucase.</p>
-        </div>
-
-      </div>
-
-      <div class="faith-moments" data-animate="fade-up" data-delay="220">
-        <h3 class="faith-moments-title">Les Jalons de la Foi</h3>
-        <div class="moments-track">
-          <div class="moment-item">
-            <div class="moment-year">XVIII<sup>e</sup> s.</div>
-            <div class="moment-dot" aria-hidden="true"></div>
-            <div class="moment-content">
-              <h4>Premières Influences</h4>
-              <p>L'islam arrive progressivement depuis le Daguestan, gagnant d'abord les plaines puis les hautes vallées ingouches.</p>
-            </div>
-          </div>
-          <div class="moment-item">
-            <div class="moment-year">1816–1864</div>
-            <div class="moment-dot" aria-hidden="true"></div>
-            <div class="moment-content">
-              <h4>La Guerre du Caucase</h4>
-              <p>L'islam cristallise la résistance collective — la foi unit les clans au-delà des Teip face à l'Empire russe.</p>
-            </div>
-          </div>
-          <div class="moment-item">
-            <div class="moment-year">1850s</div>
-            <div class="moment-dot" aria-hidden="true"></div>
-            <div class="moment-content">
-              <h4>Kunta-Haji</h4>
-              <p>Le Sheikh propage la <strong>Qâdiriyya</strong> — la voie soufie devient l'âme spirituelle du peuple ingouche.</p>
-            </div>
-          </div>
-          <div class="moment-item">
-            <div class="moment-year">Aujourd'hui</div>
-            <div class="moment-dot" aria-hidden="true"></div>
-            <div class="moment-content">
-              <h4>Une Foi Vivante</h4>
-              <p><span data-count="98" class="faith-stat-num">98</span>% de la population pratique l'islam sunnite. La foi reste l'âme indestructible du peuple des tours.</p>
-            </div>
-          </div>
+          <h3>Le Zikr — La Remémoration</h3>
+          <p>Au cœur de la pratique soufie ingouche, le Zikr réunit la communauté en cercle. Chant collectif, respiration rythmée, remémoration du nom de Dieu.</p>
         </div>
       </div>
 
-      <div class="quote-block" data-animate="fade-up" data-delay="300">
-        <blockquote>
-          <p>« Pour le peuple ingouche, la foi n'est pas un héritage passif — c'est un <em>acte de résistance</em> renouvelé à chaque génération, une lumière portée dans les pierres des tours ancestrales. »</p>
-        </blockquote>
+      <div class="moments-track" data-animate>
+        <div class="mo-item">
+          <span class="mo-year">XVIII<sup>e</sup> s.</span>
+          <span class="mo-dot"></span>
+          <div class="mo-body"><h4>Premières Influences</h4><p>L'islam arrive progressivement depuis le Daguestan.</p></div>
+        </div>
+        <div class="mo-item">
+          <span class="mo-year">1816–64</span>
+          <span class="mo-dot"></span>
+          <div class="mo-body"><h4>La Guerre du Caucase</h4><p>L'islam cristallise la résistance collective des clans.</p></div>
+        </div>
+        <div class="mo-item">
+          <span class="mo-year">1850s</span>
+          <span class="mo-dot"></span>
+          <div class="mo-body"><h4>Kunta-Haji</h4><p>Le Sheikh propage la Qâdiriyya dans tout le Caucase.</p></div>
+        </div>
+        <div class="mo-item">
+          <span class="mo-year">Aujourd'hui</span>
+          <span class="mo-dot"></span>
+          <div class="mo-body"><h4>Une Foi Vivante</h4><p><span data-count="98" class="c-num">98</span>% pratique l'islam sunnite.</p></div>
+        </div>
       </div>
 
+      <blockquote class="pullquote" data-animate>
+        <p>« Pour le peuple ingouche, la foi n'est pas un héritage passif — c'est un <em>acte de résistance</em> renouvelé à chaque génération, une lumière portée dans les pierres des tours ancestrales. »</p>
+      </blockquote>
     </div>
   </section>
 
-  <div class="ornamental-divider" aria-hidden="true">
-    <div class="divider-line"></div>
-    <div class="divider-symbol">&#x2736;</div>
-    <div class="divider-line"></div>
-  </div>
 
-  <!-- ════════════════════════════════════ EMPIRE ══ -->
-  <section id="empire" class="content-section section-dark" data-chapter-name="Empire" data-chapter-idx="4">
-    <div class="section-bg-parallax" data-parallax-bg="0.2" data-bg="médias/empire.png" aria-hidden="true"></div>
-    <div class="section-overlay dark-overlay" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ════════════════════════════════════ EMPIRE ═══ -->
+  <section id="empire" class="section section--empire" data-chapter-idx="4" data-chapter-name="Empire">
+    <div class="s-bg" style="background-image:url('médias/empire.png')" aria-hidden="true"></div>
+    <div class="s-overlay" aria-hidden="true"></div>
+    <div class="s-decor-num" aria-hidden="true">05</div>
+
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag">Chapitre V</span>
-        <h2 class="section-title">La Rencontre Impériale</h2>
-        <p class="section-subtitle">1770 — 1917 · La Guerre du Caucase</p>
-      </div>
+      <header class="s-head" data-animate>
+        <span class="ch-label">Chapitre V</span>
+        <h2 class="s-title">La Rencontre Impériale</h2>
+        <p class="s-era">1770 — 1917 · La Guerre du Caucase</p>
+      </header>
 
-      <div class="intro-block" data-animate="fade-up" data-delay="100">
-        <p class="lead-text">Le XVIII<sup>e</sup> siècle marque le début d'une interaction complexe et conflictuelle avec la Russie impériale. Ce que les Ingouches percevaient comme une <strong>alliance de protection</strong> fut interprété par Saint-Pétersbourg comme une <strong>annexion formelle</strong>.</p>
-      </div>
+      <p class="lead text-c" data-animate>Le XVIII<sup>e</sup> siècle marque le début d'une interaction complexe avec la Russie impériale. Ce que les Ingouches percevaient comme une <strong>alliance de protection</strong> fut interprété par Saint-Pétersbourg comme une <strong>annexion formelle</strong>.</p>
 
-      <div class="events-timeline" data-animate="fade-up" data-delay="150">
-        <div class="event-item">
-          <div class="event-date">Mars 1770</div>
-          <div class="event-content">
+      <div class="events-list" data-animate>
+        <div class="ev-item">
+          <span class="ev-date">Mars 1770</span>
+          <div class="ev-card">
             <h3>Premier Traité</h3>
             <p>Signature d'un traité de patronage avec la Russie près du village d'Angusht — début formel du processus d'annexion.</p>
           </div>
         </div>
-        <div class="event-item">
-          <div class="event-date">1810</div>
-          <div class="event-content">
+        <div class="ev-item">
+          <span class="ev-date">1810</span>
+          <div class="ev-card">
             <h3>Forteresse de Nazran</h3>
             <p>Accord de Nazran et construction de la forteresse russe. Fin de la neutralité de certains clans — début de la colonisation militaire.</p>
           </div>
         </div>
-        <div class="event-item event-critical">
-          <div class="event-date">1817–1864</div>
-          <div class="event-content">
+        <div class="ev-item ev-item--crit">
+          <span class="ev-date">1817–1864</span>
+          <div class="ev-card">
             <h3>La Guerre du Caucase</h3>
-            <p>Destruction massive des villages de plaine. Résistance clandestine. Le général Yermolov reconnaît les Ingouches comme <em>« la nation la plus courageuse et la plus militariste parmi tous les montagnards »</em>.</p>
+            <p>Destruction massive des villages. Le général Yermolov reconnaît les Ingouches comme <em>« la nation la plus courageuse et la plus militariste parmi tous les montagnards »</em>.</p>
           </div>
         </div>
-        <div class="event-item">
-          <div class="event-date">1832</div>
-          <div class="event-content">
+        <div class="ev-item">
+          <span class="ev-date">1832</span>
+          <div class="ev-card">
             <h3>Expédition Punitive</h3>
             <p>Le Baron Rozen détruit des dizaines de villages ingouches — Targim, Khamkhi — brûlant des siècles de mémoire collective.</p>
           </div>
         </div>
+        <div class="ev-item">
+          <span class="ev-date">1859</span>
+          <div class="ev-card">
+            <h3>Arrestation de Kunta-Haji</h3>
+            <p>Le Sheikh et ses disciples sont arrêtés. Sa diffusion de la <em>Qâdiriyya</em> avait alarmé les autorités russes qui y voyaient un foyer de résistance.</p>
+          </div>
+        </div>
+        <div class="ev-item">
+          <span class="ev-date">1865</span>
+          <div class="ev-card">
+            <h3>Le Muhajirism</h3>
+            <p>L'Empire ottoman encourage l'émigration des montagnards — des milliers d'Ingouches s'installent en Anatolie, Syrie et Jordanie.</p>
+          </div>
+        </div>
       </div>
 
-      <div class="quote-block" data-animate="fade-up" data-delay="300">
-        <blockquote>
-          <p>« Le général Yermolov proposa de séparer délibérément les Ingouches des Tchétchènes pour affaiblir la résistance globale du Caucase — reconnaissant ainsi leur importance stratégique dans la lutte pour la liberté. »</p>
-        </blockquote>
-      </div>
+      <blockquote class="pullquote" data-animate>
+        <p>« Le général Yermolov proposa de séparer délibérément les Ingouches des Tchétchènes pour affaiblir la résistance globale du Caucase. »</p>
+      </blockquote>
     </div>
   </section>
 
-  <div class="ornamental-divider divider-red" aria-hidden="true">
-    <div class="divider-line"></div>
-    <div class="divider-symbol">&#x2736;</div>
-    <div class="divider-line"></div>
-  </div>
 
-  <!-- ════════════════════════════════════ DÉPORTATION ══ -->
-  <section id="deportation" class="content-section section-memorial" data-chapter-name="1944" data-chapter-idx="5">
-    <div class="section-overlay memorial-overlay" aria-hidden="true"></div>
+  <div class="divider divider--red" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ══════════════════════════════ DÉPORTATION ═══ -->
+  <section id="deportation" class="section section--memorial" data-chapter-idx="5" data-chapter-name="1944">
+    <div class="memorial-atmo" aria-hidden="true"></div>
+    <div class="s-decor-num s-decor-num--red" aria-hidden="true">06</div>
+
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag memorial-tag">23 Février 1944</span>
-        <h2 class="section-title memorial-title">Opération « Lentille »</h2>
-        <p class="section-subtitle">Le Grand Exil — Чечевица</p>
+      <header class="s-head" data-animate>
+        <span class="ch-label ch-label--red">23 Février 1944</span>
+        <h2 class="s-title s-title--memorial">Opération «&nbsp;Lentille&nbsp;»</h2>
+        <p class="s-era">Le Grand Exil — Чечевица</p>
+      </header>
+
+      <p class="lead text-c memorial-lead" data-animate>L'ensemble de la population ingouche et tchétchène fut <strong>déportée de force</strong> vers le Kazakhstan et la Kirghizie sur ordre de Staline et Beria. Plus de <strong>100 000 soldats</strong> du NKVD furent mobilisés.</p>
+
+      <div class="m-stats" data-animate>
+        <div class="m-stat">
+          <span class="m-num" data-count="100000">0</span>
+          <span class="m-lbl">Soldats du NKVD</span>
+        </div>
+        <div class="m-stat m-stat--feat">
+          <span class="m-num" data-count="50" data-suffix="%">0%</span>
+          <span class="m-lbl">De la population disparue</span>
+        </div>
+        <div class="m-stat">
+          <span class="m-num" data-count="13">0</span>
+          <span class="m-lbl">Années d'exil</span>
+        </div>
       </div>
 
-      <div class="memorial-statement" data-animate="fade-up" data-delay="100">
-        <p>L'ensemble de la population ingouche et tchétchène fut <strong>déportée de force</strong> vers le Kazakhstan et la Kirghizie sur ordre de Staline et Beria. Plus de <strong>100 000 soldats</strong> du NKVD furent mobilisés.</p>
-      </div>
-
-      <div class="memorial-facts" data-animate="fade-up" data-delay="150">
-        <div class="fact-card fact-dark">
-          <div class="fact-icon" aria-hidden="true">🚂</div>
+      <div class="m-cards" data-animate>
+        <div class="m-card">
+          <div class="m-icon">🚂</div>
           <h3>Les Wagons</h3>
-          <p>Des familles entières entassées dans des wagons de marchandises verrouillés de l'extérieur, sans eau ni nourriture. Les morts jetés sur les voies lors des rares arrêts.</p>
+          <p>Des familles entières dans des wagons de marchandises verrouillés, sans eau ni nourriture. Les morts jetés sur les voies lors des rares arrêts.</p>
         </div>
-        <div class="fact-card fact-darker">
-          <div class="fact-icon" aria-hidden="true">🔥</div>
+        <div class="m-card m-card--dark">
+          <div class="m-icon">🔥</div>
           <h3>Exécutions sur Place</h3>
-          <p>Dans les villages de haute montagne inaccessibles, les malades et vieillards jugés « non transportables » furent abattus ou brûlés vifs dans leurs demeures.</p>
+          <p>Dans les villages inaccessibles, les malades et vieillards jugés non transportables furent abattus ou brûlés vifs dans leurs demeures.</p>
         </div>
-        <div class="fact-card fact-darkest">
-          <div class="fact-icon" aria-hidden="true">&#x2020;</div>
+        <div class="m-card">
+          <div class="m-icon">†</div>
           <h3>Bilan Démographique</h3>
           <p>Entre 1944 et 1948, <strong>un tiers à la moitié</strong> de la population ingouche périt — famine, typhus, froid extrême d'Asie centrale.</p>
         </div>
       </div>
 
-      <div class="memorial-numbers" data-animate="fade-up" data-delay="250">
-        <div class="memorial-stat">
-          <span class="memorial-num" data-count="100000">0</span>
-          <span class="memorial-unit">soldats du NKVD</span>
-        </div>
-        <div class="memorial-stat">
-          <span class="memorial-num" data-count="50" data-suffix="%">0%</span>
-          <span class="memorial-unit">de la population disparue</span>
-        </div>
-        <div class="memorial-stat">
-          <span class="memorial-num" data-count="13">0</span>
-          <span class="memorial-unit">années d'exil</span>
-        </div>
-      </div>
-
-      <div class="return-block" data-animate="fade-up" data-delay="300">
+      <div class="return-block" data-animate>
         <h3>Le Retour Incomplet — 1957</h3>
         <p>En 1957, Khrouchtchev autorisa le retour des déportés. Mais le district de Prigorodny — berceau historique des Ingouches — resta rattaché à l'Ossétie du Nord, où des populations ossètes avaient été installées dans les maisons vides ingouches. <strong>Cette injustice territoriale demeure une plaie ouverte.</strong></p>
       </div>
     </div>
   </section>
 
-  <div class="ornamental-divider" aria-hidden="true">
-    <div class="divider-line"></div>
-    <div class="divider-symbol">&#x2736;</div>
-    <div class="divider-line"></div>
-  </div>
 
-  <!-- ════════════════════════════════════ AUJOURD'HUI ══ -->
-  <section id="modern" class="content-section section-modern" data-chapter-name="Aujourd'hui" data-chapter-idx="6">
-    <div class="section-bg-parallax" data-parallax-bg="0.2" data-bg="médias/hero.jpg" aria-hidden="true"></div>
-    <div class="section-overlay modern-overlay" aria-hidden="true"></div>
+  <div class="divider" aria-hidden="true"><div class="div-line"></div><span class="div-star">✦</span><div class="div-line"></div></div>
+
+
+  <!-- ══════════════════════════════ AUJOURD'HUI ═══ -->
+  <section id="modern" class="section section--modern" data-chapter-idx="6" data-chapter-name="Aujourd'hui">
+    <div class="s-bg" style="background-image:url('médias/hero.jpg')" aria-hidden="true"></div>
+    <div class="s-overlay s-overlay--modern" aria-hidden="true"></div>
+    <div class="s-decor-num" aria-hidden="true">07</div>
+
     <div class="container">
-      <div class="section-header" data-animate="fade-up">
-        <span class="section-tag">Chapitre VII</span>
-        <h2 class="section-title">La République Moderne</h2>
-        <p class="section-subtitle">1992 — Aujourd'hui · Résilience et Identité</p>
-      </div>
+      <header class="s-head" data-animate>
+        <span class="ch-label">Chapitre VII</span>
+        <h2 class="s-title">La République Moderne</h2>
+        <p class="s-era">1992 — Aujourd'hui · Résilience et Identité</p>
+      </header>
 
-      <div class="modern-grid" data-animate="fade-up" data-delay="100">
-        <div class="modern-card">
-          <div class="modern-year" aria-hidden="true">1992</div>
+      <div class="modern-grid" data-animate>
+        <div class="mod-card">
+          <span class="mod-year">1992</span>
           <h3>Naissance de la République</h3>
-          <p>La République d'Ingouchie est officiellement créée le <strong>4 juin 1992</strong>. Sous le général Ruslan Aushev, elle préserve sa stabilité relative malgré l'afflux de réfugiés des conflits environnants.</p>
+          <p>La République d'Ingouchie est créée le <strong>4 juin 1992</strong>. Sous le général Aushev, elle préserve sa stabilité relative malgré l'afflux de réfugiés.</p>
         </div>
-        <div class="modern-card modern-conflict">
-          <div class="modern-year" aria-hidden="true">1992</div>
+        <div class="mod-card mod-card--conflict">
+          <span class="mod-year">1992</span>
           <h3>Conflit d'Ossétie du Nord</h3>
-          <p>Octobre 1992 : une brève guerre entre milices ingouches et forces ossètes soutenues par l'armée russe. Plus de <strong>600 morts</strong>, 30 000 à 60 000 réfugiés ingouches expulsés.</p>
+          <p>Octobre 1992 : une brève guerre. Plus de <strong>600 morts</strong>, 30 000 à 60 000 réfugiés ingouches expulsés.</p>
         </div>
-        <div class="modern-card">
-          <div class="modern-year" aria-hidden="true">2018</div>
+        <div class="mod-card">
+          <span class="mod-year">2018</span>
           <h3>La Crise des Frontières</h3>
-          <p>Un accord contesté cède <strong>340 km²</strong> (9% du territoire) sans consultation populaire. Des dizaines de milliers de manifestants à Magas résistent dans les rues.</p>
+          <p>Un accord contesté cède <strong>340 km²</strong> (9% du territoire) sans consultation. Des dizaines de milliers de manifestants résistent dans les rues.</p>
         </div>
-        <div class="modern-card modern-hope">
-          <div class="modern-year" aria-hidden="true">&#x221E;</div>
+        <div class="mod-card mod-card--hope">
+          <span class="mod-year">∞</span>
           <h3>La Résilience Continue</h3>
-          <p>La vitalité de la langue ingouche, la renaissance de l'intérêt pour l'architecture ancestrale et la force du code de l'Ezdel témoignent d'une identité vivante, indestructible.</p>
+          <p>La vitalité de la langue ingouche et la force de l'Ezdel témoignent d'une identité vivante, indestructible.</p>
         </div>
       </div>
 
-      <div class="final-quote" data-animate="fade-up" data-delay="300">
-        <div class="fq-line" aria-hidden="true"></div>
-        <blockquote class="fq-text">
+      <div class="final-quote" data-animate>
+        <div class="fq-rule"></div>
+        <blockquote>
           <p>Malgré les pressions de l'uniformisation moderne, les <em>« habitants des tours »</em> continueront de forger leur destin avec la même détermination que leurs ancêtres du Caucase central.</p>
         </blockquote>
-        <div class="fq-line" aria-hidden="true"></div>
+        <div class="fq-rule"></div>
       </div>
     </div>
   </section>
 
 
-  <!-- FOOTER -->
-  <footer class="site-footer">
+  <!-- ════════════════════════════════════ FOOTER ═══ -->
+  <footer class="footer">
     <div class="footer-inner">
-      <div class="footer-logo">
-        <span class="footer-symbol" aria-hidden="true">
-          <svg class="footer-tower-svg" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36" aria-hidden="true" focusable="false">
-            <path fill="currentColor" fill-rule="evenodd" d="M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z" />
-          </svg>
-        </span>
+      <div class="footer-brand">
+        <svg class="footer-tower" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 36" aria-hidden="true">
+          <path fill="currentColor" fill-rule="evenodd" d="M10,1 L13,7 H15 L17,13 H18 V36 H2 V13 H3 L5,7 H7 Z M4,15 H7 V21 H4 Z M13,15 H16 V21 H13 Z M8,26 L8,34 H12 V26 Q10,22.5 8,26 Z" />
+        </svg>
         <span class="footer-name">Ghalghai</span>
-        <span class="footer-tagline" lang="inh">ГIалгIай</span>
-        <span class="footer-tagline-fr">Les Habitants des Tours</span>
+        <span class="footer-tagline">ГIалгIай · Les Habitants des Tours</span>
       </div>
-
       <div class="footer-sources">
-        <h2 class="footer-sources-title">Sources &amp; Références</h2>
-        <ul class="footer-sources-list">
+        <h2>Sources &amp; Références</h2>
+        <ul>
           <li>Johanna Nichols — <em>Ingush-English Dictionary</em> (2004)</li>
           <li>Amjad Jaimoukha — <em>The Chechens: A Handbook</em> (2005)</li>
           <li>Nikolai Bougai — <em>Les peuples déportés de l'URSS</em> (1995)</li>
@@ -692,14 +730,11 @@
           <li>UNESCO — Patrimoine des tours ingouches (2018)</li>
         </ul>
       </div>
-
       <div class="footer-meta">
         <p>Site dédié à la mémoire et à la culture du peuple ingouche.</p>
         <p>Contenu à des fins éducatives et culturelles.</p>
       </div>
-      <div class="footer-ornament" aria-hidden="true">
-        <span>&#x2736;</span><span>&#x2736;</span><span>&#x2736;</span>
-      </div>
+      <div class="footer-stars" aria-hidden="true">✦ &nbsp; ✦ &nbsp; ✦</div>
     </div>
   </footer>
 
